@@ -9,6 +9,9 @@ __pycache__/
 # Ignore Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
+# Ignore Random directory
+Random/*
+
 # Ignore any figures and plot images
 *.png
 *.jpg
@@ -38,6 +41,9 @@ venv/
 *.h5
 *.sqlite3
 *.db
+*.mdc
+*.tag
+*.cache*
 
 # Ignore built distributions and compiled C extensions
 build/
@@ -52,3 +58,12 @@ dist/
 .idea/
 *.sublime-workspace
 *.sublime-project
+
+# Ignore config and auxiliary files
+*.json
+*.csv
+*.toml
+
+# ignore tex files
+*.dvi
+*.tex
