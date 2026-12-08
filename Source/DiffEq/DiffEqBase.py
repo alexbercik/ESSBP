@@ -256,7 +256,7 @@ class PdeBase:
             #    raise Exception('This q0_type does not work with xy provided.')
             qshape = np.shape(xy)
 
-        if q0_type == 'gausswave' or q0_type == 'gausswave_0.25' or q0_type == 'gausswave_shift' or q0_type == 'gausswave_smallshift':
+        if q0_type == 'gausswave' or q0_type == 'gausswave_0.25' or q0_type == 'gausswave_shift' or q0_type == 'gausswave_smallshift' or q0_type == 'gausswave_sbpbook':
             if self.dim == 1:
                 if q0_type == 'gausswave_0.25':
                     mid_point = 0.5*(self.xmax + self.xmin)

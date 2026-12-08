@@ -221,6 +221,7 @@ class Quasi1dEuler(PdeBase):
             self.chandrashekar_flux = efn.Chandrashekar_flux_1D
             self.chandrashekar_corrected_flux = efn.Chandrashekar_REC_flux_1D
             self.kennedy_gruber_flux = efn.KennedyGruber_flux_1D
+            self.ducros_flux = efn.Ducros_flux_1D
             self.singh_flux = efn.Singh_flux_1D
             self.mkeplog_flux = efn.mKEPlog_flux_1D
             self.arith_harm_flux = efn.arith_harm_flux_1D

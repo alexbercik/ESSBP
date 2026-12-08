@@ -2496,6 +2496,46 @@ def KennedyGruber_flux_1D(qL,qR):
     )
     return out
 
+@njit
+def Ducros_flux_1D(qL, qR):
+    '''
+    Return the Ducros flux given two states qL and qR,
+    each of shape (3,), returning a numerical flux of shape (3,).
+    '''
+    rhoL = qL[0]
+    momL = qL[1]
+    EL   = qL[2]
+
+    rhoR = qR[0]
+    momR = qR[1]
+    ER   = qR[2]
+
+    invrhoL = 1.0 / rhoL
+    invrhoR = 1.0 / rhoR
+
+    uL = momL * invrhoL
+    uR = momR * invrhoR
+
+    gm1 = g - 1.0
+
+    pL = gm1 * (EL - 0.5 * momL * momL * invrhoL)
+    pR = gm1 * (ER - 0.5 * momR * momR * invrhoR)
+
+    sr   = rhoL + rhoR
+    su   = uL + uR
+    sp   = pL + pR
+    smom = momL + momR
+    sE   = EL + ER
+
+    out = np.empty(3, dtype=qL.dtype)
+    out[0] = 0.25 * sr * su
+    out[1] = 0.25 * smom * su + 0.5 * sp
+    out[2] = (
+        0.25 * sE * su
+        + 0.25 * sp * su
+    )
+    return out
+
 @njit 
 def Singh_flux_1D(qL,qR):
     '''
